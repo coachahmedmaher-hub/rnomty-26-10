@@ -60,8 +60,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     radial-gradient(circle at 50% 50%, #e8dcc6 0 3.2px, transparent 3.7px) 0 0/22px 15px repeat-x,
     radial-gradient(circle at 50% 50%, #e8dcc6 0 3.2px, transparent 3.7px) 0 100%/22px 15px repeat-x,
     #0b0b0b;
-  animation:roll 56s linear infinite}
-.strip.r .track{animation-name:roll-r;animation-duration:66s}
+  animation:roll 115s linear infinite}
+.strip.r .track{animation-name:roll-r;animation-duration:135s}
 @keyframes roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @keyframes roll-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .track img{animation:frame-flick 3.2s steps(1) infinite}
@@ -69,10 +69,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 /* spinning reels at the ends */
 .reel{position:absolute;z-index:4;width:clamp(96px,22vw,170px);aspect-ratio:1;pointer-events:none;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))}
-.reel svg{width:100%;height:100%;animation:spin 3.2s linear infinite}
+.reel svg{width:100%;height:100%;animation:spin 7s linear infinite}
 .reel.a{top:-30px;right:-18px}
 .reel.b{bottom:-34px;left:-18px}
-.reel.b svg{animation-direction:reverse;animation-duration:3.8s}
+.reel.b svg{animation-direction:reverse;animation-duration:8s}
 @keyframes spin{to{transform:rotate(360deg)}}
 .track img{height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;filter:sepia(.25) saturate(.85) brightness(.9)}
 
