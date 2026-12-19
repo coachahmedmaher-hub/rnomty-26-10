@@ -50,16 +50,30 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 .tagline{font-family:"Aref Ruqaa",serif;font-size:20px;color:var(--cream);opacity:.85;margin:16px 20px 4px;text-align:center}
 
-.strips{position:relative;width:100%;margin:22px 0 10px;display:flex;flex-direction:column;gap:18px}
-.strip{position:relative;height:118px;background:#0b0b0b;transform:rotate(-3deg) scale(1.08);
+.strips{position:relative;width:100%;margin:30px 0 18px;display:flex;flex-direction:column;gap:22px}
+.strip{position:relative;height:122px;background:#0b0b0b;transform:rotate(-3deg) scale(1.08);
   box-shadow:0 10px 30px rgba(0,0,0,.7);overflow:hidden}
 .strip.r{transform:rotate(2.4deg) scale(1.08)}
-.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;
-  background:radial-gradient(circle at 50% 50%, #e8dcc6 0 3.2px, transparent 3.6px) 0 0/22px 14px,#0b0b0b}
-.strip::before{top:0}.strip::after{bottom:0}
-.track{position:absolute;top:14px;bottom:14px;display:flex;gap:8px;padding:0 4px;will-change:transform;animation:roll 90s linear infinite}
-.strip.r .track{animation-direction:reverse;animation-duration:110s}
-@keyframes roll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* the film itself (frames + sprocket holes) moves together */
+.track{position:absolute;top:0;bottom:0;left:0;direction:ltr;display:flex;gap:8px;padding:15px 4px;will-change:transform;
+  background:
+    radial-gradient(circle at 50% 50%, #e8dcc6 0 3.2px, transparent 3.7px) 0 0/22px 15px repeat-x,
+    radial-gradient(circle at 50% 50%, #e8dcc6 0 3.2px, transparent 3.7px) 0 100%/22px 15px repeat-x,
+    #0b0b0b;
+  animation:roll 56s linear infinite}
+.strip.r .track{animation-name:roll-r;animation-duration:66s}
+@keyframes roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes roll-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.track img{animation:frame-flick 3.2s steps(1) infinite}
+@keyframes frame-flick{0%,100%{opacity:1}93%{opacity:.82}96%{opacity:1}}
+/* spinning reels at the ends */
+.reel{position:absolute;z-index:4;width:clamp(96px,22vw,170px);aspect-ratio:1;pointer-events:none;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))}
+.reel svg{width:100%;height:100%;animation:spin 3.2s linear infinite}
+.reel.a{top:-30px;right:-18px}
+.reel.b{bottom:-34px;left:-18px}
+.reel.b svg{animation-direction:reverse;animation-duration:3.8s}
+@keyframes spin{to{transform:rotate(360deg)}}
 .track img{height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;filter:sepia(.25) saturate(.85) brightness(.9)}
 
 .start-wrap{display:flex;flex-direction:column;align-items:center;margin-top:30px;padding:0 16px}
@@ -206,7 +220,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .hud-bot{align-items:flex-end}
   .st-quote .sub p{font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){.track,.grain,.parts span,.bokeh span{animation:none}}
+@media (prefers-reduced-motion:reduce){.grain,.parts span,.bokeh span{animation:none}}
 </style>
 </head>
 <body>
@@ -227,6 +241,18 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <div class="strips">
       <div class="strip"><div class="track" id="tr1"></div></div>
       <div class="strip r"><div class="track" id="tr2"></div></div>
+      <div class="reel a"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mt" cx="40%" cy="35%"><stop offset="0" stop-color="#d9d4cc"/><stop offset=".55" stop-color="#8d877f"/><stop offset="1" stop-color="#3c3833"/></radialGradient></defs>
+<circle cx="50" cy="50" r="48" fill="url(#mt)" stroke="#1d1b19" stroke-width="2"/>
+<circle cx="50" cy="50" r="41" fill="none" stroke="#2a2724" stroke-width="1.2" opacity=".6"/>
+<g fill="#0b0705"><circle cx="50" cy="24" r="11"/><circle cx="72.5" cy="37" r="11"/><circle cx="72.5" cy="63" r="11"/><circle cx="50" cy="76" r="11"/><circle cx="27.5" cy="63" r="11"/><circle cx="27.5" cy="37" r="11"/></g>
+<circle cx="50" cy="50" r="9" fill="#5a554f" stroke="#1d1b19" stroke-width="1.5"/><circle cx="50" cy="50" r="3.2" fill="#0b0705"/>
+<path d="M50 41 L52 46 L48 46 Z" fill="#0b0705"/></svg></div>
+      <div class="reel b"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mt2" cx="40%" cy="35%"><stop offset="0" stop-color="#d9d4cc"/><stop offset=".55" stop-color="#8d877f"/><stop offset="1" stop-color="#3c3833"/></radialGradient></defs>
+<circle cx="50" cy="50" r="48" fill="url(#mt2)" stroke="#1d1b19" stroke-width="2"/>
+<circle cx="50" cy="50" r="41" fill="none" stroke="#2a2724" stroke-width="1.2" opacity=".6"/>
+<g fill="#0b0705"><circle cx="50" cy="24" r="11"/><circle cx="72.5" cy="37" r="11"/><circle cx="72.5" cy="63" r="11"/><circle cx="50" cy="76" r="11"/><circle cx="27.5" cy="63" r="11"/><circle cx="27.5" cy="37" r="11"/></g>
+<circle cx="50" cy="50" r="9" fill="#5a554f" stroke="#1d1b19" stroke-width="1.5"/><circle cx="50" cy="50" r="3.2" fill="#0b0705"/>
+<path d="M50 41 L52 46 L48 46 Z" fill="#0b0705"/></svg></div>
     </div>
     <div class="start-wrap">
       <button class="ticket" id="start" aria-label="ابدئي العرض">
@@ -301,7 +327,7 @@ document.getElementById("filmTitle").textContent = CONFIG.filmTitle;
   const half=Math.ceil(th.length/2);
   const rows=[th.slice(0,half).concat(th.slice(half)), th.slice(half).concat(th.slice(0,half)).reverse()];
   ["tr1","tr2"].forEach((id,r)=>{ const list=rows[r].concat(rows[r]); // doubled for seamless loop
-    $(id).innerHTML=list.map(src=>`<img src="${src}" alt="" loading="lazy">`).join(""); });
+    $(id).innerHTML=list.map(src=>`<img src="${src}" alt="">`).join(""); });
 })();
 
 /* ---------- player ---------- */
