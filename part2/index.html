@@ -23,7 +23,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 /* ================= LOBBY ================= */
 #lobby{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden;
   background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(227,189,109,.16), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 0% 5%, rgba(40,95,170,.32), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 5%, rgba(235,135,55,.28), transparent 70%),
     radial-gradient(ellipse 120% 70% at 50% 110%, rgba(91,15,23,.55), transparent 70%),
     var(--ink);}
 #lobby::before,#lobby::after{content:"";position:absolute;top:0;bottom:0;width:14vw;max-width:120px;z-index:0;
@@ -31,6 +32,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
 #lobby::before{right:0;border-left:2px solid rgba(227,189,109,.25)}
 #lobby::after{left:0;border-right:2px solid rgba(227,189,109,.25)}
+.backdrop{position:absolute;inset:-30px;background:url(poster.jpg) center 20%/cover;filter:blur(26px) brightness(.32) saturate(1.1);z-index:0}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,4,5,.2),rgba(7,4,5,.55) 55%,var(--ink))}
 .lobby-in{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 0 30px}
 .back{position:absolute;top:14px;right:16px;z-index:3;font-size:14px;color:var(--muted);padding:8px 12px;border:1px solid rgba(227,189,109,.3);border-radius:999px;background:rgba(0,0,0,.35);text-decoration:none}
 
@@ -145,6 +148,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 #card.on{display:flex}
 #card .cbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(6px) brightness(.28) sepia(.4);transform:scale(1.08);opacity:0;transition:opacity 1.6s}
 #card.on .cbg.v{opacity:1}
+#card .cbg.clear{filter:brightness(.4) saturate(1.05);transform:none;background-position:center 15%}
 #card .beam{position:absolute;top:-20%;left:50%;width:140vmax;height:140vmax;transform:translateX(-50%);
   background:conic-gradient(from 165deg at 50% 0%,transparent 0deg,rgba(255,230,170,.09) 12deg,rgba(255,230,170,.16) 15deg,rgba(255,230,170,.09) 18deg,transparent 30deg);pointer-events:none;animation:beam 3s ease-in-out infinite}
 @keyframes beam{0%,100%{opacity:.6}50%{opacity:1}}
@@ -180,6 +184,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .roll dl{margin:0 auto 44px;max-width:420px}
 .roll dt{font-size:12px;letter-spacing:.35em;color:var(--gold);margin-bottom:6px}
 .roll dd{font-family:"Aref Ruqaa",serif;font-size:24px;margin-bottom:26px}
+.roll img.pst{width:min(62vw,300px);aspect-ratio:2/3;border:0;outline:3px solid var(--gold);outline-offset:6px;filter:none}
 .roll img{width:min(78vw,420px);aspect-ratio:16/9;object-fit:cover;border:6px solid #f3eadb;box-shadow:0 10px 30px rgba(0,0,0,.6);margin:10px 0 40px;filter:sepia(.25)}
 .end-btns{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px;z-index:2}
 .end-btns a,.end-btns button{font-size:15px;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none}
@@ -208,6 +213,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby">
+  <div class="backdrop"></div>
   <a class="back" href="../">→ السينما</a>
   <div class="lobby-in">
     <div class="marquee" id="marquee">
@@ -216,7 +222,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <h1 id="filmTitle">حكايتنا لسه بتبدأ</h1>
       <span class="part">الجزء الثاني</span>
     </div>
-    <p class="tagline">53 مشهد… وكل مشهد فيه حتة من قلبه</p>
+    <p class="tagline">مدينتين… ومستقبل واحد</p>
+    <p class="hint" style="margin:0">53 مشهد… وكل مشهد فيه حتة من قلبه</p>
     <div class="strips">
       <div class="strip"><div class="track" id="tr1"></div></div>
       <div class="strip r"><div class="track" id="tr2"></div></div>
@@ -274,7 +281,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 const CONFIG = {
   filmTitle: "حكايتنا لسه بتبدأ",
   presents: "سينما رنومتي تقدم",
-  openingBg: "scenes/s01.jpg"
+  openingBg: "poster.jpg"
 };
 const S = window.SCENES || [];
 const $ = id => document.getElementById(id);
@@ -388,7 +395,7 @@ let cardDone=null;
 function showCard(k,t,sub,bg,done,auto){
   const c=$("card");
   $("ck").textContent=k; $("ct").textContent=t; $("cs").textContent=sub||"";
-  const cb=$("cbg"); cb.classList.remove("v");
+  const cb=$("cbg"); cb.classList.remove("v"); cb.classList.toggle("clear", bg===CONFIG.openingBg);
   if(bg){cb.style.backgroundImage=`url(${bg})`; setTimeout(()=>cb.classList.add("v"),50)} else cb.style.backgroundImage="none";
   // restart animations
   ["ck","ct","cs"].forEach(id=>{const e=$(id);e.style.animation="none";e.offsetHeight;e.style.animation=""});
@@ -405,7 +412,7 @@ function credits(){
   $("roll").innerHTML=`
     <div class="big">النهاية</div>
     <div class="sm">…بس حكايتنا لسه بتبدأ ❤️</div>
-    <img src="${pick(.15)}" alt="">
+    <img class="pst" src="poster.jpg" alt="">
     <dl><dt>بطولة</dt><dd>رنيم &nbsp;·&nbsp; أحمد</dd></dl>
     <dl><dt>قصة وسيناريو</dt><dd>قلب أحمد</dd></dl>
     <img src="${pick(.5)}" alt="">
